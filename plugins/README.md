@@ -23,6 +23,11 @@ verify. It forks the product half of Matt Pocock's `to-spec`, adds the interview
 measurable-metric rule from awesome-copilot's `prd` skill, and is explicit-invoke only. It
 is not a stage.
 
+**Grow phased** (`terreno-1-grow-phased`, `/terreno:1-grow-phased` in Claude Code) is a
+second entry point into Grow for work already known to ship as separate deliveries. It
+writes one master IP with a section per phase, and Pick, Roast, and Brew then run one
+phase at a time. Plain Grow still decides on phases itself when the work needs them.
+
 Stages and outer loops are model-invocable; descriptions keep Pick/Brew/Taste from firing
 on casual chat. Grow, Brew, and Taste never own the full orchestration. Pick and Roast own
 the inner loop that implements one task, roasts it, then picks the next until the list is

@@ -9,7 +9,7 @@ description: "Terreno delivery lifecycle in one skill: PRD, Grow (plan), Pick (b
 
 PRD seed, then bounded Grow → Pick ⇄ Roast → Brew → Taste, plus the Pick-Roast, planning, and taste-sweep outer loops.
 
-This skill bundles 9 Terreno skills into one install. Each member is a
+This skill bundles 10 Terreno skills into one install. Each member is a
 complete guide under `references/<skill>/GUIDE.md`, with its own references, scripts, and
 agents beside it.
 
@@ -30,6 +30,7 @@ agents beside it.
 | --- | --- | --- |
 | `terreno-prd` | [references/terreno-prd/GUIDE.md](references/terreno-prd/GUIDE.md) | Interview the app owner and write a full product requirements document (problem, why now, solution, user stories, measurable success metrics, constraints, rollout, out of scope), then publish it where the repository tracks work. Sized for one owner and one or two developers. Runs ahead of Grow; explicit invocation only. |
 | `terreno-1-grow` | [references/terreno-1-grow/GUIDE.md](references/terreno-1-grow/GUIDE.md) | Research, triage, grill, shape, attack, and approve an implementation-ready IP and task list. Grills every fundamental decision to the bottom, lets the human defer the rest onto an Open questions table with the recommendation assumed, writes a test brief per task, plans e2e, regression, user guide, and design work, attacks the draft with a fresh requester-side cut subagent, and asks for approval last. Use whenever the user asks to plan, shape, spec, or scope substantial work ("help me plan X", "how should we build Y") or to revise an existing plan; not for implementation or PR operations. |
+| `terreno-1-grow-phased` | [references/terreno-1-grow-phased/GUIDE.md](references/terreno-1-grow-phased/GUIDE.md) | Grow for work already known to ship as separate deliveries (stacked PRs, staged rollout, ordered cutover). Runs terreno-1-grow with phased delivery fixed up front and writes one master IP holding the shared objective, decisions, phase order, and dependencies, plus a section per phase with its scope, tasks, exit criteria, what must keep working, and PR base, so a fresh agent handed the IP and a phase number can build and verify that phase. Use when the user asks to plan phased, multi-PR, or staged work; use terreno-1-grow for work that lands in one PR. |
 | `terreno-2-pick` | [references/terreno-2-pick/GUIDE.md](references/terreno-2-pick/GUIDE.md) | Implement one approved IP/task slice with behavior-focused TDD, then roast it and pick the next unblocked task until the approved list is done. Not for planning, skipping Roast, or PR submission. |
 | `terreno-3-roast` | [references/terreno-3-roast/GUIDE.md](references/terreno-3-roast/GUIDE.md) | Independently prove or disprove the current task against its IP criteria, then return. Do not pick or start the next task. Pick owns the inner loop. Use after Pick, preferably in a fresh context; not for fixing implementation code. |
 | `terreno-4-brew` | [references/terreno-4-brew/GUIDE.md](references/terreno-4-brew/GUIDE.md) | Move a Roast-verified implementation into GitHub review: final checks, branch hygiene, commit/push, PR setup, evidence attachment, confirm product CI on every discovered host (GitHub Actions, CircleCI, Buildkite, and similar), and wait in-process for async review bots (Bugbot, CodeQL) before exit. |

@@ -56,10 +56,16 @@ must follow the [`GitHub attention contract`](references/github-attention-contra
    prohibition on AI attribution. Use behavior-scoped commits, one per roasted task,
    with no bookkeeping-only commits; do not rewrite pushed history unless explicitly
    allowed.
-7. **Push.** Push once with upstream. Resolve only mechanical conflicts needed to update the PR,
+7. **Check the phase base.** For a phased IP, confirm the PR base is the one the
+   phase's section names (the previous phase's branch until that phase merges, then
+   `master`), and that the diff against that base contains only the selected phase's
+   tasks. When an earlier phase changed since this phase started, run
+   [when an earlier phase changes](../terreno-1-grow/references/plan-format.md#when-an-earlier-phase-changes) first. A diff that carries
+   another phase's work goes back to Pick for the phase it belongs to.
+8. **Push.** Push once with upstream. Resolve only mechanical conflicts needed to update the PR,
    using repository conflict guidance and rerunning affected checks. A conflict requiring
    a design/behavior choice is `BLOCKED`.
-8. **Create/update PR.** Apply the GitHub attention contract and any stricter repository
+9. **Create/update PR.** Apply the GitHub attention contract and any stricter repository
    template. On create, set the title to `[ticket] Short feature title` (Linear
    `TEAM-n` or GitHub `#n`; feature only, no `feat:` / `IP Approved` / `Task list`).
    Initialize `Why` from the IP's original justification and `What changed` from a
@@ -71,10 +77,10 @@ must follow the [`GitHub attention contract`](references/github-attention-contra
    optional detail plus the stage-result YAML in one expandable Details block.
    Preserve human-edited title/body; make only accurate minimal edits. Attach only
    decisive UI/runtime artifacts without sensitive data.
-9. **Do not announce.** Do not post a PR comment for creation, readiness, check results,
+10. **Do not announce.** Do not post a PR comment for creation, readiness, check results,
    or evidence already present in the body. A top-level comment is allowed only for one
    blocking human action that cannot live in an existing review thread.
-10. **Confirm product CI, then wait for review bots.** Resolve the PR number/URL and
+11. **Confirm product CI, then wait for review bots.** Resolve the PR number/URL and
     pushed head SHA. Follow the product-CI procedure: discover every CI host on this
     branch (GitHub Actions, CircleCI, Buildkite, and similar) and confirm each triggered
     or documented a skip for this SHA on every discovered CI host. Then follow the
@@ -83,13 +89,13 @@ must follow the [`GitHub attention contract`](references/github-attention-contra
     CodeQL, and similar review bots on this head are terminal, never appeared after the
     startup grace, or hit the 20-minute timeout. Do not exit while those bots are queued
     or in progress. Do not wait for ordinary product CI to finish.
-11. **Record and exit.** Update execution state and emit:
+12. **Record and exit.** Update execution state and emit:
     - review-bot timeout → `PENDING` with `next: taste` and `wait`
     - required host untriggered after grace → `FAIL` with `next: brew`
     - otherwise `PASS` with the PR/head, bot outcomes, and `next: taste`
     Collapse per the lifecycle contract. Close the chat with PR deployment URLs when
     the PR has them. Brew itself never executes Taste inline.
-12. **Hand off.** When an outer loop invoked Brew, exit; the outer loop runs Taste.
+13. **Hand off.** When an outer loop invoked Brew, exit; the outer loop runs Taste.
     When a human invoked Brew directly and the result is `PASS` or `PENDING` with
     `next: taste`, start the Taste skill as the next stage in standalone entry. Do
     not end the session by telling the human to run Taste later. If the harness cannot

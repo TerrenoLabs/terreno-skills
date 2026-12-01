@@ -105,6 +105,9 @@ make it clean, stop and escalate per push ownership.
       that merges the base on every reaction piles up merge commits without new
       signal. Preserve both intended changes. Never rewrite pushed history unless
       allowed. A merge that needs a design/behavior choice is `BLOCKED`.
+      For a phase PR whose base is an earlier phase's branch, that branch is the base.
+      When it changed since this phase's last push, run
+      [when an earlier phase changes](../1-grow/references/plan-format.md#when-an-earlier-phase-changes) instead of a plain merge.
    2. Re-verify last-run failed tests locally with the exact recorded commands. Do this
       even when a root `prepush` script exists; `prepush` is not a substitute. A still
       failing test is `FAIL`; do not push it. If the environment cannot run a recorded

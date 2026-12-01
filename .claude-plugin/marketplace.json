@@ -34,6 +34,7 @@
       "skills": [
         "./skills/terreno-prd",
         "./skills/terreno-1-grow",
+        "./skills/terreno-1-grow-phased",
         "./skills/terreno-2-pick",
         "./skills/terreno-3-roast",
         "./skills/terreno-4-brew",

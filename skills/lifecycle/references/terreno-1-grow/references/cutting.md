@@ -84,6 +84,13 @@ never a fork, which inherits the planner's context). Pass the packet and this br
 >    no task delivers that is not an Expansion, and a canvas that contradicts a criterion
 >    or Decision.
 >
+> 10. **Phasing.** For a phased IP: a phase whose exit criteria cannot be proved with
+>     only that phase and earlier ones merged; a phase with no statement of what works at
+>     its end, or with evidence too thin to justify advancing to the next phase; a task
+>     that depends on a later phase; a missing PR base. For a single-delivery IP: work
+>     the requester asked to ship separately, or a cutover with no independently
+>     verifiable intermediate state. Each is `blocking`.
+>
 > Return at most 12 findings, most severe first, as a markdown table:
 > `ID | Severity (blocking / should-fix / nit) | Axis | Where in the IP | Attack | Evidence | Suggested fix`.
 > Evidence is a quote of their words, a quote of the IP, or a file and line. A finding

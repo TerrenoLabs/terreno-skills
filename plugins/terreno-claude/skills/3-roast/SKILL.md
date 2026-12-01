@@ -42,7 +42,9 @@ Read the shared [`lifecycle contract`](../../references/lifecycle-contract.md),
    files and criteria. Repository-mandatory capabilities are hard requirements.
 3. **Build the matrix.** Map every in-scope criterion **for the current task** to one or
    more objective methods and the evidence required. Include promised regressions,
-   compatibility, and non-scope that this task could break. Check the tests written first
+   compatibility, and non-scope that this task could break. In a phased IP, also include
+   the selected phase's Keeps working proofs this task could break, and when this is the
+   phase's last task, its exit criteria. Check the tests written first
    for this task against its test brief: every `Cases` entry and criterion has a test,
    expected values are the brief's literals, and each `Blast radius` consumer has its case
    at the assigned layer. Review every change Pick made to those tests, with its reason.

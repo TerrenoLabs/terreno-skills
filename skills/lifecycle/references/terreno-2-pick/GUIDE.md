@@ -36,6 +36,8 @@ Read the shared [`lifecycle contract`](references/lifecycle-contract.md),
   the IP's brief, Assumptions, and Decisions
 - For a UI task, the snapshot artboards its `Design:` line names, in the directory the
   IP's `## Design` `Snapshot:` line gives
+- For a phased IP, the selected phase (`phase: <n>` from the Grow result or execution
+  state) and that phase's section: scope, exit criteria, Keeps working, branch, PR base
 
 ## Procedure
 
@@ -48,6 +50,9 @@ Read the shared [`lifecycle contract`](references/lifecycle-contract.md),
    read the latest terminal results and keep building. Record flaky, infrastructure,
    or other failures the branch did not cause in execution state for Taste; they do
    not block the next slice. After Brew, CI reactions belong to Taste.
+   For a phased IP, work only on the selected phase's branch and tasks; a later phase's
+   task is never the next frontier task. When an earlier phase changed since this phase
+   started, run [when an earlier phase changes](../terreno-1-grow/references/plan-format.md#when-an-earlier-phase-changes) first.
 2. **Read architecture docs.** Load the current architecture and domain docs for the
    files/seams in this slice. Implement against that design; if the slice changes it,
    update those docs in the same slice.
@@ -112,8 +117,8 @@ Read the shared [`lifecycle contract`](references/lifecycle-contract.md),
     reason. Follow the [commit and push rules](references/pick-roast-loop.md#commits-and-pushes).
 14. **Continue or stop.** After Roast `PASS`, if unblocked incomplete tasks remain,
     reconstruct the next frontier task and repeat from Reconstruct so architecture docs
-    and supporting skills are rediscovered for that slice. If none remain, emit
-    `PASS` with `next: brew`. Roast `FAIL` retries this task from Focus retries (from
+    and supporting skills are rediscovered for that slice. If none remain (in a phased
+    IP, none in the selected phase), emit `PASS` with `next: brew`. Roast `FAIL` retries this task from Focus retries (from
     Specify when a fail item's `need` starts with `tests:`). Emit
     `FAIL` with `next: pick` only when this invocation must exit for a new hypothesis
     the current context cannot safely continue. `BLOCKED` exits the loop. Pick owns
