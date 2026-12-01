@@ -41,8 +41,9 @@ never a fork, which inherits the planner's context). Pass the packet and this br
 >    with what they said, or that they would likely reject. Assumptions stated as facts.
 >    A Decision whose Answer does not match what they actually chose.
 > 3. **Mis-triage.** An Assumption or Open question that is really a fundamental human
->    decision: a wrong guess would change the destination, rewrite most tasks, or be
->    irreversible or unsafe (data deletion, PHI exposure, auth boundaries).
+>    decision: a wrong guess would materially change the outcome, scope, or success
+>    criteria, or compromise safety, compatibility, or the ability to proceed (data
+>    deletion, PHI exposure, auth boundaries), even when it touches only one task.
 > 4. **Proof.** Acceptance criteria that are not observable or have no real
 >    verification method. A task whose test brief a tester could not write tests from
 >    without seeing the implementation: no Interface, Cases without literal expected

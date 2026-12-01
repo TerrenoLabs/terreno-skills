@@ -43,23 +43,37 @@ Classify every unknown before the first round. The class decides how it is handl
 | --- | --- | --- |
 | **Fact** | The repo, docs, git history, or a quick probe can answer it | Look it up. Never ask. |
 | **Implementation detail** | Repository convention strongly implies the answer | Choose it. List it under Assumptions in the IP. |
-| **Deferrable decision** | A human decision, but a wrong guess costs a few tasks' rework | Grill it with a deferral option (see [Deferral](#deferral)). |
+| **Deferrable decision** | A human decision whose wrong guess costs rework but leaves the outcome, scope, success criteria, safety, and compatibility intact | Grill it with a deferral option (see [Deferral](#deferral)). |
 | **Fundamental decision** | See below | Grill it to the bottom. Writing blocks until it is settled. |
 | **Expansion** | Scope beyond the request: adjacent features, cleanups, "while we're here" ideas | Park it in Expansions. Never put it in the task list. Do not grill it. |
 
-A decision is **fundamental** when at least one holds:
+Treat a decision as **fundamental** when a wrong assumption would materially change the
+intended outcome, scope, or criteria for success, or compromise safety, compatibility, or
+the ability to proceed. Resolve it before approving the work that depends on it.
 
-- A wrong guess changes the destination: who it is for, or what exists when it is done.
-- A wrong guess rewrites more than half of the task list, usually because it moves the
-  tracer seam, data model, or public contract every later task builds on.
-- A wrong guess is irreversible or unsafe to discover later: destructive migrations,
-  data deletion, PHI exposure, auth or access-control boundaries, external commitments.
-- Two options are close and lead to opposite designs, and research cannot break the tie.
-- It is a design question whose look is the point of the request.
+Judge it by the consequence of guessing wrong, not by how many tasks it touches. A
+decision that affects one task can still change the goal, the scope, the acceptance
+criteria, a compatibility promise, or whether the work can safely proceed. Common cases:
+
+- Who it is for, or what exists when it is done.
+- What counts as done: an acceptance criterion or success metric.
+- Irreversible or unsafe to discover later: destructive migrations, data deletion, PHI
+  exposure, auth or access-control boundaries, external commitments.
+- A compatibility promise: a public API, a data contract, existing clients or records.
+- Two close options that lead to opposite designs, where research cannot break the tie.
+- A design question whose look is the point of the request.
+
+Use the amount of rework as a supporting signal. A wrong guess that moves the tracer seam,
+data model, or public contract most tasks build on points to fundamental. A small amount
+of rework never makes a decision deferrable when it changes the outcome.
 
 Anything else is deferrable. When unsure, ask "if I build on my recommendation and the
-human picks the other option later, what do I redo?" A few tasks is deferrable. The plan
-is fundamental.
+human picks the other option later, does the outcome, scope, success criteria, safety, or
+compatibility change?" Yes is fundamental. For a no, "what do I redo?" fills the deferred
+row's "If answered differently".
+
+If the project has phases, an earlier phase can proceed when it is viable under either
+outcome of a later decision. That decision blocks only the phase that depends on it.
 
 Ask fundamental questions in the earliest rounds their prerequisites allow, before
 deferrable ones on the same frontier.
