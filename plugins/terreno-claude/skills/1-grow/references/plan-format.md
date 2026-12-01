@@ -11,6 +11,9 @@ Every IP Grow writes has the same shape, top to bottom:
 
 A fresh Pick agent reads only this file. Anything it needs that is not here, it will guess.
 
+Work that ships as separate phases keeps this shape and adds a `## Phases` table and one
+section per phase (see [Phased IPs](#phased-ips)).
+
 ## The brief (top of the IP)
 
 The IP opens with a standalone brief, because a reviewer's link lands here:
@@ -32,6 +35,7 @@ One line on the rejected alternative when a reviewer would ask.>
 | --- | --- | --- | --- | --- |
 
 Tracer: <seam the first task cuts through>
+Delivery: <single, or "phased: P1 → P2 → P3">
 E2E: <planned specs and layers, e.g. "2 specs (browser, http)"; or "None — reason">
 Regression: <provisional case IDs and destination suite; or "None — reason">
 User guide: <guide pages added, updated, or retired; or "None — reason">
@@ -211,6 +215,63 @@ can both depend on the tracer if they write different files. If both write the s
 client file, order them with a dependency. The cut attacks false independence, tasks that
 contain multiple behaviours, and chains that could fan out.
 
+## Phased IPs
+
+A phased IP is still one file: the master IP. It holds the context every phase shares, and
+one section per phase holds what only that phase needs. A fresh agent handed the IP and a
+phase number must be able to build that phase and verify its PR against the right base.
+
+Shared, in the usual places: the brief (overall objective), Assumptions, Decisions, the
+testing, user guide, and design sections, and the phase order with its dependencies:
+
+```markdown
+## Phases
+
+| Phase | Delivers | Depends on | PR base | Must work before the next phase |
+| --- | --- | --- | --- | --- |
+| P1 | <independently deployable intermediate state> | none | master | <observable behaviour, and how it is proved> |
+| P2 | <the cutover> | P1 | P1's branch until P1 merges, then master | <...> |
+```
+
+Then one section per phase, holding that phase's tasks in the usual task format:
+
+```markdown
+## Phase 1 — <title>
+
+Scope: <what this phase delivers>. Not in this phase: <what waits for a later one>.
+Exit criteria: <what works at the end of this phase, each with its verification method>
+Keeps working: <existing behaviour this phase must not break, each with its proof>
+Branch: <branch>. PR base: <master, or the previous phase's branch>
+
+- [ ] **T1** — ...
+```
+
+Rules:
+
+- Every task belongs to exactly one phase. Task IDs stay unique across the IP. `Depends on:`
+  may name a task in an earlier phase, never a later one.
+- Each phase is independently deployable: its exit criteria and Keeps working proofs pass
+  with only that phase and earlier ones merged.
+- After discovery, run a cleanup pass: move context repeated across phases to the shared
+  sections, and keep phase-specific scope, tasks, and verification in their phase.
+- `## Sign-off` records status per phase (`P1: approved <date>`, `P2: blocked on Q6`).
+- An earlier phase can proceed when it is viable under either outcome of a decision that
+  belongs to a later phase. That decision blocks only the later phase.
+
+### When an earlier phase changes
+
+When Phase N-1 changes after Phase N is underway (review fixes, a master merge, a scope
+edit), do all three before building, pushing, or merging Phase N:
+
+1. **Re-verify Phase N-1 alone.** Its exit criteria and Keeps working proofs pass on its
+   own branch head, with no Phase N code.
+2. **Carry its changes forward.** Merge Phase N-1's latest branch (or `master`, once Phase
+   N-1 has merged) into Phase N's branch. Do not rewrite pushed history unless allowed.
+3. **Check the diff.** Phase N's diff against Phase N-1's head contains only Phase N's
+   tasks. Anything else goes back to the phase it belongs to.
+
+Pick, Brew, and Taste run this check from here; it is not copied into their skills.
+
 ## Bottom sections
 
 These close every IP, in this order, after the task list.
@@ -264,3 +325,5 @@ Rules:
 - A UI task with no `Design:` line when the IP has a design
 - Two tasks that write the same file with no dependency between them
 - A chain of dependencies that could be a fan-out
+- A phase that cannot be deployed or verified without a later phase
+- Phase-specific detail repeated in every phase instead of living in its own section

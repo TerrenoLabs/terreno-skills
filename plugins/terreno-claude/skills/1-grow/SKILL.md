@@ -83,6 +83,15 @@ Read before acting:
    first, then split the work into the smallest independently testable behaviours per
    [`plan format`](references/plan-format.md#splitting-for-a-parallel-build). Park
    scope beyond the request in Expansions, never in the task list.
+   Decide whether the work lands as one delivery or needs separate phases. Use phases
+   when the requester specifies separate PRs or releases, or when the work needs an
+   independently verifiable intermediate state, a staged rollout, or an ordered cutover.
+   For each phase, group its tasks and state what must work before the next phase begins,
+   per [phased IPs](references/plan-format.md#phased-ips). A single delivery uses the
+   plain task graph. When the delivery structure is unclear and the choice materially
+   affects review, compatibility, or rollout, recommend a structure and confirm it with
+   the requester as a grilling question. Work already known to need phases can start from
+   `1-grow-phased` instead.
 8. **Specify proof.** Every acceptance criterion is observable and names its verification
    method (test, build, runtime/API/database probe, UI exercise, artifact). "Manual check"
    is not one. Give every task a [test brief](references/plan-format.md#the-test-brief)
