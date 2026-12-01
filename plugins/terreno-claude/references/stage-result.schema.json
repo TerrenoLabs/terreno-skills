@@ -11,6 +11,7 @@
     "status": {"enum": ["PASS", "FAIL", "BLOCKED", "PENDING"]},
     "ip": {"type": "string"},
     "task": {"type": "string"},
+    "phase": {"type": "integer", "minimum": 1},
     "attempt": {"type": "integer", "minimum": 1},
     "branch": {"type": "string"},
     "sha": {"type": "string"},

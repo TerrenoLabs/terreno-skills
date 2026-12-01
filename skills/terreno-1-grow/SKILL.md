@@ -137,7 +137,8 @@ Read before acting:
     A change returns to the step it affects; a structural change cuts again. Only after
     explicit approval set `Status: approved <date>`, commit the snapshot with the IP,
     update execution state, and emit the stage result collapsed per the lifecycle
-    contract.
+    contract. For a phased IP, the result and execution state carry `phase: <n>`, the
+    first approved phase.
 
 Remaining Open questions are fine at approval: the human explicitly deferred each one, and
 Pick builds on their recommendations. An unresolved blocking cut finding is never an Open
