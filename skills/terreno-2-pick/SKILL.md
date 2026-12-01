@@ -55,6 +55,10 @@ Read the shared [`lifecycle contract`](references/lifecycle-contract.md),
    guidance. Do not load the whole catalog.
 4. **Focus retries.** Convert prior failure evidence into a hypothesis and the smallest
    safe change. Record attempted approaches; do not repeat one without new evidence.
+   A Roast fail item whose `need` starts with `tests:` is a defect in the tests, not the
+   code: retry from Specify with a fresh test writer, passing the test brief and that fail
+   item, then Encode and Fulfill again. Do not patch product code to satisfy a test Roast
+   rejected.
 5. **Specify.** Write all of this task's tests before any implementation, from its test
    brief, per [tests first](references/testing.md#tests-first-per-task). Dispatch a fresh
    subagent (Claude Code: `general-purpose`, never a fork) with a **test briefing**: the
@@ -108,7 +112,8 @@ Read the shared [`lifecycle contract`](references/lifecycle-contract.md),
 14. **Continue or stop.** After Roast `PASS`, if unblocked incomplete tasks remain,
     reconstruct the next frontier task and repeat from Reconstruct so architecture docs
     and supporting skills are rediscovered for that slice. If none remain, emit
-    `PASS` with `next: brew`. Roast `FAIL` retries this task from Focus retries. Emit
+    `PASS` with `next: brew`. Roast `FAIL` retries this task from Focus retries (from
+    Specify when a fail item's `need` starts with `tests:`). Emit
     `FAIL` with `next: pick` only when this invocation must exit for a new hypothesis
     the current context cannot safely continue. `BLOCKED` exits the loop. Pick owns
     the inner loop. Do not rely on Roast to start the next Pick.
