@@ -123,8 +123,10 @@ Read before acting:
     - rebut it in one line with evidence (a file, a quote from the human), when the
       attack is wrong.
 
-    A `Couldn't assess` line is unchecked, not passed: check it yourself, or record it in
-    Assumptions or Open questions. Every blocking finding is edited, grilled, moved, or
+    A `Couldn't assess` line is unchecked, not passed: check it yourself, record it in
+    Assumptions when repository convention settles it, or grill it as a human decision.
+    It reaches Open questions only through an explicit deferral, like any other
+    question. Every blocking finding is edited, grilled, moved, or
     rebutted. When a blocking finding changed the plan, cut once more. After two cut
     rounds, keep the affected delivery `BLOCKED` if any blocking finding remains
     unresolved. Move a finding to Open questions only after establishing that it is
