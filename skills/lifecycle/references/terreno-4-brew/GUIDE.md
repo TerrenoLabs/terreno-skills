@@ -66,8 +66,12 @@ must follow the [`GitHub attention contract`](references/github-attention-contra
    using repository conflict guidance and rerunning affected checks. A conflict requiring
    a design/behavior choice is `BLOCKED`.
 9. **Create/update PR.** Apply the GitHub attention contract and any stricter repository
-   template. On create, set the title to `[ticket] Short feature title` (Linear
-   `TEAM-n` or GitHub `#n`; feature only, no `feat:` / `IP Approved` / `Task list`).
+   template. On create, start the title with the IP's ID from its `## Sign-off` `IP:`
+   line: `[IP-123] Update scheduling rules`. A phase PR adds the phase number:
+   `[IP-123][Phase 2] Switch scheduling to the new workflow`. A ticket (Linear `TEAM-n`
+   or GitHub `#n`) follows the IP prefix when there is one: `[IP-123][TEAM-45] ...`. An
+   IP with no `IP:` line (approved before the field) uses `[ticket] Short feature
+   title`. The title names the feature only: no `feat:` / `IP Approved` / `Task list`.
    Initialize `Why` from the IP's original justification and `What changed` from a
    brief overview of the approved IP and intended outcomes. Keep both stable unless
    scope or facts change. Always include reproducible testing instructions in

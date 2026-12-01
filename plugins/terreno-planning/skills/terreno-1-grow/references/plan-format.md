@@ -297,6 +297,7 @@ These close every IP, in this order, after the task list.
 
 ## Sign-off
 
+IP: <the repository's IP ID, e.g. IP-123; otherwise the plan's slug>
 Status: draft (provisional) | draft | approved <date>
 Cut: <rounds> rounds, <n> findings: <edited> fixed, <grilled> grilled, <moved> moved to questions or expansions, <rebutted> rebutted
 ```
@@ -314,6 +315,9 @@ Rules:
   reading the plan. Answering one later moves it to Decisions and rewrites the tasks it
   names.
 - Question IDs are shared across Decisions and Open questions, in the order asked.
+- `IP:` uses the repository's existing IP numbering when it has one (`IP-123`), and the
+  plan's slug otherwise. Never invent a numbering scheme or a shared counter. Brew
+  prefixes every PR built from the IP with it.
 - Expansions are not promises. Pick never builds them.
 - Empty sections stay with a single `None.` line so the reader can see nothing was hidden.
 - An IP approved before this format reads a missing bottom section as
