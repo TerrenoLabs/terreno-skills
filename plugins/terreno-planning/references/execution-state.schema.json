@@ -9,6 +9,7 @@
     "v": {"const": 2},
     "ip": {"type": "string"},
     "task": {"type": "string"},
+    "phase": {"type": "integer", "minimum": 1},
     "stage": {"enum": ["grow", "pick", "roast", "brew", "taste"]},
     "attempt": {"type": "integer", "minimum": 1},
     "branch": {"type": "string"},

@@ -5,7 +5,7 @@
     "email": "terreno@flourish.health"
   },
   "description": "Public marketplace for Terreno: agentic SDLC planning and execution plugins.",
-  "version": "2.13.0",
+  "version": "2.14.0",
   "plugins": [
     {
       "name": "terreno",
@@ -34,6 +34,7 @@
       "skills": [
         "./skills/terreno-prd",
         "./skills/terreno-1-grow",
+        "./skills/terreno-1-grow-phased",
         "./skills/terreno-2-pick",
         "./skills/terreno-3-roast",
         "./skills/terreno-4-brew",

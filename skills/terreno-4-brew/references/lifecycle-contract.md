@@ -126,6 +126,7 @@ transcripts.
 | Key | Meaning |
 | --- | --- |
 | `sha` | current head |
+| `phase` | selected phase of a phased IP; Grow sets it, Pick, Roast, Brew, and Taste carry it unchanged through that phase's PR until it merges, and the next phase's Pick sets the next number. Omit for a single delivery |
 | `skills` | supporting skills loaded |
 | `done` | completed work |
 | `fail` | `need` / `want` / `got` / `ev`; optional `sev` |
@@ -153,7 +154,9 @@ explicitly tracks execution state; Brew must exclude loop-owned state from PR co
 
 Each invocation:
 
-1. Read state and verify its branch/sha/PR against reality.
+1. Read state and verify its branch/sha/PR against reality. For a phased IP, read `phase`;
+   when it is missing, use the first approved phase whose PR has not merged, checked
+   against the PR host and the phase's branch, not the IP.
 2. Increment `attempt` for the invoked stage.
 3. Consume `last` and prior `tried` approaches; do not repeat a failed approach
    without new evidence.

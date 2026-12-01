@@ -8,7 +8,7 @@ copy as `terreno` (see [Hosts](#hosts)):
 
 | # | Stage | Contract |
 | --- | --- | --- |
-| 1 | **Grow** (`terreno-1-grow`) | Research, clarify, shape, and approve the IP/tasks |
+| 1 | **Grow** (`terreno-1-grow`) | Research, triage, grill, shape (test brief per task, e2e, user guide, design), cut, and approve the IP |
 | 2 | **Pick** (`terreno-2-pick`) | Build one slice, roast it, then pick the next until the list is done |
 | 3 | **Roast** (`terreno-3-roast`) | Prove the current task, then continue the pick-roast inner loop |
 | 4 | **Brew** (`terreno-4-brew`) | Final checks, commit/push, PR/evidence, confirm product CI on every discovered host, wait for review bots, then exit |
@@ -22,6 +22,11 @@ concrete and measurable, or `TBD` with who decides, so Grow inherits criteria it
 verify. It forks the product half of Matt Pocock's `to-spec`, adds the interview and
 measurable-metric rule from awesome-copilot's `prd` skill, and is explicit-invoke only. It
 is not a stage.
+
+**Grow phased** (`terreno-1-grow-phased`, `/terreno:1-grow-phased` in Claude Code) is a
+second entry point into Grow for work already known to ship as separate deliveries. It
+writes one master IP with a section per phase, and Pick, Roast, and Brew then run one
+phase at a time. Plain Grow still decides on phases itself when the work needs them.
 
 Stages and outer loops are model-invocable; descriptions keep Pick/Brew/Taste from firing
 on casual chat. Grow, Brew, and Taste never own the full orchestration. Pick and Roast own

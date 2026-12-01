@@ -4,11 +4,12 @@
     {
       "name": "lifecycle",
       "title": "Lifecycle",
-      "summary": "PRD seed, then bounded Grow → Pick ⇄ Roast → Brew → Taste, plus the Pick-Roast, planning, and taste-sweep outer loops.",
+      "summary": "PRD seed, then bounded Grow \u2192 Pick \u21c4 Roast \u2192 Brew \u2192 Taste, plus the Pick-Roast, planning, and taste-sweep outer loops.",
       "description": "Terreno delivery lifecycle in one skill: PRD, Grow (plan), Pick (build), Roast (prove), Brew (open the PR), Taste (react to CI and review), and the outer loops that drive them. Use when asked to plan, shape, spec, or scope work, implement an approved plan, verify a task, open or update a PR, fix failing CI or answer review bots, or run the planning loop.",
       "skills": [
         "terreno-prd",
         "terreno-1-grow",
+        "terreno-1-grow-phased",
         "terreno-2-pick",
         "terreno-3-roast",
         "terreno-4-brew",
@@ -21,7 +22,7 @@
     {
       "name": "scan",
       "title": "Code scans",
-      "summary": "Charter a measurable long-term goal, map-reduce the repository into findings (Aim → Sweep → Sift → Plot → Track), and drive each slice to a PR.",
+      "summary": "Charter a measurable long-term goal, map-reduce the repository into findings (Aim \u2192 Sweep \u2192 Sift \u2192 Plot \u2192 Track), and drive each slice to a PR.",
       "description": "Terreno goal-driven code scans in one skill: Aim (charter a measurable goal), Sweep (detect), Sift (verify and rank), Plot (slice into PRs), Track (re-measure), plus the campaign and resident loops. Use when asked to scan a codebase for an outcome (build time, N+1 queries, accessibility, maintenance cost), set a long-term engineering goal, or keep scanning and fixing until a metric hits target.",
       "skills": [
         "terreno-scan-1-aim",
