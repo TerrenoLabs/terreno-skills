@@ -75,7 +75,9 @@ Read before acting:
    `Use the recommendation (list as open)`; picking it is consent, and the question goes
    to the Open questions table. A question about a screen is a
    [design question](references/designing.md#design-questions): its options are designs.
-   Wait for explicit shared-understanding confirmation before writing. Every
+   Wait for explicit shared-understanding confirmation before writing the IP for the cut.
+   A [provisional draft](references/grilling.md#provisional-drafts) may be shared earlier
+   when seeing it helps the requester resolve an open decision. Every
    wait-for-human or done message closes with PR deployment URLs when a PR has them.
 7. **Shape.** Contracts, models, and APIs before implementation detail. Scope, non-scope,
    architecture decisions, risks, human gates, rollout, dependencies. Put the tracer

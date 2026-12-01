@@ -2,10 +2,12 @@
 
 Use this during Grow instead of dumping every unknown in one list.
 
-Goal: shared understanding with the user, then write. Do not write the IP, task list, or
-code until the user confirms the last round left no open questions. A question the user
-explicitly deferred is not open: it is settled as "build on the recommendation" and lands
-in the IP's Open questions table (see [Deferral](#deferral)).
+Goal: shared understanding with the user, then write. The IP that goes to the cut, and any
+code, wait until the user confirms the last round left no open questions. A
+[provisional draft](#provisional-drafts) may come earlier when seeing the plan helps the
+user decide. A question the user explicitly deferred is not open: it is settled as "build
+on the recommendation" and lands in the IP's Open questions table (see
+[Deferral](#deferral)).
 
 Adapted from [grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md).
 Do not copy tracker setup from that skill. Follow the consuming repository's artifact and
@@ -100,6 +102,18 @@ accepts one without deciding it now:
 Open questions stay answerable after approval: answering one later moves it to Decisions
 and rewrites the tasks its row names.
 
+## Provisional drafts
+
+Grow may write and share a provisional draft during clarification when it helps resolve
+an open decision, for single-delivery and phased work alike. A draft can show how
+existing records would behave under each option, or make a proposed delivery order
+concrete. Mark it Draft (`Status: draft (provisional)`), identify the unresolved decisions
+and the parts of the plan they affect, and show any proposed assumptions as tentative.
+
+A provisional draft is not shared understanding and not approval. Before Pick starts,
+resolve the fundamental decisions for the delivery being approved, complete the cut, and
+obtain explicit approval.
+
 ## Get to the bottom
 
 A reply is not done until Pick can execute it without guessing.
@@ -182,8 +196,9 @@ Rules for the body:
   informs the decision.
 - Mark fundamental questions `(fundamental)` and omit the deferral line on them.
 - Cap the round at **five** questions. Park the rest as "later, after these".
-- End the message. Do not write files, do not start Pick, do not summarize the whole
-  plan yet. If this branch already has a PR with GitHub Deployments, the last visible
+- End the message. Do not write files other than a
+  [provisional draft](#provisional-drafts), do not start Pick, and do not summarize the
+  whole plan yet. If this branch already has a PR with GitHub Deployments, the last visible
   section is Demo (see the PR deployments procedure).
 
 Round caps, one decision per question: **four** with a structured question tool (the
@@ -219,8 +234,9 @@ selectable question ("Confirm this understanding?") offering `Write the plan
 (Recommended)` and `Change something` so confirmation is a click too.
 
 If a PR on this branch has GitHub Deployments, print those Demo URLs after this block,
-then wait. Do not write the IP until they confirm. This confirmation is not approval:
-it unlocks writing and the cut. Approval comes after both.
+then wait. Do not write the IP for the cut until they confirm; a provisional draft shared
+earlier stays marked Draft until then. This confirmation is not approval: it unlocks
+writing and the cut. Approval comes after both.
 
 ## Approval comes last
 
@@ -337,7 +353,8 @@ Rules for the brief:
 - Acting on a recommended answer the user has not accepted
 - Accepting a vague "yes" as a finished decision
 - Recapping the entire interview at the end of every round
-- Writing the IP in the same turn as unanswered questions
+- Writing the IP as final, or cutting it, while questions are unanswered (a draft marked
+  provisional, with its open decisions named, is fine)
 - Offering deferral on a fundamental question, or treating an unanswered question as
   deferred
 - Grilling an expansion instead of parking it

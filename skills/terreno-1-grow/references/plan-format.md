@@ -297,7 +297,7 @@ These close every IP, in this order, after the task list.
 
 ## Sign-off
 
-Status: draft | approved <date>
+Status: draft (provisional) | draft | approved <date>
 Cut: <rounds> rounds, <n> findings: <edited> fixed, <grilled> grilled, <moved> moved to questions or expansions, <rebutted> rebutted
 ```
 
