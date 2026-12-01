@@ -303,9 +303,13 @@ Cut: <rounds> rounds, <n> findings: <edited> fixed, <grilled> grilled, <moved> m
 
 Rules:
 
-- Open questions hold only what the human deferred (see
-  [`grilling`](grilling.md#deferral)), plus cut findings carried past the second round.
-  A fundamental question never appears there.
+- Open questions hold only what the human explicitly deferred (see
+  [`grilling`](grilling.md#deferral)). A fundamental question never appears there.
+- After two cut rounds, a blocking finding that remains unresolved keeps the affected
+  delivery `BLOCKED`; it is not an Open question. Move a finding here only after
+  establishing that it is deferrable and the human explicitly accepts the recommendation
+  as a planning assumption. An earlier phase remains eligible for approval if it can
+  proceed independently of a finding confined to a later phase.
 - "If answered differently" is required. It is what lets someone judge a question without
   reading the plan. Answering one later moves it to Decisions and rewrites the tasks it
   names.

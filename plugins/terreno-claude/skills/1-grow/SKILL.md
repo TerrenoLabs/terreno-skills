@@ -124,8 +124,12 @@ Read before acting:
 
     A `Couldn't assess` line is unchecked, not passed: check it yourself, or record it in
     Assumptions or Open questions. Every blocking finding is edited, grilled, moved, or
-    rebutted. When a blocking finding changed the plan, cut once more. Stop after two
-    rounds and carry anything left into Open questions. Record the tally in Sign-off.
+    rebutted. When a blocking finding changed the plan, cut once more. After two cut
+    rounds, keep the affected delivery `BLOCKED` if any blocking finding remains
+    unresolved. Move a finding to Open questions only after establishing that it is
+    deferrable and the human explicitly accepts the recommendation as a planning
+    assumption. An earlier phase remains eligible for approval if it can proceed
+    independently of a finding confined to a later phase. Record the tally in Sign-off.
 11. **Approve.** Approval is only ever the last question. With a design, write the
     [snapshot](references/designing.md#the-snapshot) first and record the canvas version
     in `## Design`. Post the standalone [approval brief](references/grilling.md#approval-brief),
@@ -135,8 +139,9 @@ Read before acting:
     update execution state, and emit the stage result collapsed per the lifecycle
     contract.
 
-Remaining Open questions are fine at approval: the human chose to defer them, and Pick
-builds on their recommendations.
+Remaining Open questions are fine at approval: the human explicitly deferred each one, and
+Pick builds on their recommendations. An unresolved blocking cut finding is never an Open
+question; it keeps its delivery `BLOCKED`.
 
 ## Supporting skills
 
@@ -175,8 +180,9 @@ focused Grow retry. Do not pass incomplete criteria or test briefs to Pick.
 
 ## Blocked conditions
 
-An unresolved fundamental decision, missing approval, unavailable required
-evidence/access, or unsafe ambiguity emits `BLOCKED` with `next: null`, options,
+An unresolved fundamental decision, a blocking cut finding still unresolved after two
+rounds, missing approval, unavailable required evidence/access, or unsafe ambiguity emits
+`BLOCKED` with `next: null`, options,
 tradeoffs, and a recommended default when appropriate.
 
 ## Recommended next stage
