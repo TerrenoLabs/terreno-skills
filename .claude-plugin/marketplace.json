@@ -76,6 +76,7 @@
         "./skills/mongoose-schema-safety",
         "./skills/mongo-index-review",
         "./skills/building-admin-interfaces",
+        "./skills/adding-admin-screens",
         "./skills/backend-test-env",
         "./skills/ai-prompt-governance"
       ]
