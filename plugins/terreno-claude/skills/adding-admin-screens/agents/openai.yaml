@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adding Admin Screens"
+  short_description: "Add a screen to the Terreno admin in one place, place it in the sidebar, and match the standard admin page chrome"
+  default_prompt: "Use $adding-admin-screens to add a screen to the admin so I can show it off without adding it to the product navigation."

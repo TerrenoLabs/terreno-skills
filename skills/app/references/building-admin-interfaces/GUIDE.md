@@ -14,7 +14,7 @@ admin home widgets.
 [How admin interfaces are shaped](../../docs/explanation/admin-interface.md)
 and [Build admin screens](../../docs/how-to/build-admin-screens.md).
 
-**Related skills:** `building-terreno-apps` (Expo/`@terreno/ui` habits),
+**Related skills:** `adding-admin-screens` (one screen, end to end), `building-terreno-apps` (Expo/`@terreno/ui` habits),
 `terreno-ui` (components), `terreno-data-fetching` (windowed syncdb + RPC),
 `terreno-backend-api` (`modelRouter` + `admin:`), `verify-ui-changes`.
 
@@ -26,13 +26,16 @@ and [Build admin screens](../../docs/how-to/build-admin-screens.md).
    `adminContribution()`, or `home.slots`. Done when `GET /admin/config` lists the
    new model or screen for an admin user and omits it without `admin:access`.
 3. Frontend wiring: `AdminProvider` + `AdminShellLayout` with matching `apiBase` /
-   `routeBase`. Register `widgets.screens[name]` only for host-owned custom screens.
+   `routeBase`. A frontend-only screen is one `AdminProvider.screens` entry (component,
+   `name`, `displayName`, `group`). A backend-declared screen registers only
+   `widgets.screens[name]`.
    Done when the sidebar link opens the right component without a missing-widget
    placeholder.
 4. Routes: keep `[model]/index.tsx` on `AdminScreenRouter`; `create.tsx` / `[id].tsx`
    on `AdminModelForm`. Add extra Expo files only for extra URL segments. Done when
    no per-model copy of the table exists.
-5. UI: `@terreno/ui` + `AdminScreenPage` for custom screens; `color="transparent"`
+5. UI: `@terreno/ui` + `AdminScreenPage` on every page but Home (title = sidebar label,
+   back arrow to Home or the parent list); `color="transparent"`, `padding={0}`
    inside the shell. String-`_id` models with `adminBroadcast` use windowed
    syncdb; framework RPC uses host-bound `adminRequest`; ObjectId compatibility
    CRUD keeps `useAdminApi` in Terreno 57. Done when there is no app-owned
@@ -55,7 +58,8 @@ references/
 - Do not put a second sidebar inside a screen. `AdminShell` owns nav.
 - Do not add new admin `injectEndpoints`. Terreno 58 removes `useAdminApi` and
   the required `api` prop; use windowed syncdb for eligible model CRUD.
-- Do not invent sidebar entries. Config (filtered by RBAC) is the nav source.
+- Do not invent sidebar entries. Config (filtered by RBAC) plus `AdminProvider.screens` is the
+  nav source. Put new entries in a feature `group`.
 - Do not use `router.back()` as the custom-screen back action; use `AdminScreenPage`.
 - Do not edit `openApiSdk.ts` by hand.
 
@@ -69,8 +73,11 @@ Admin work?
   |-- Tile on Home?
   |   \-- home.slots + widgets.home
   |
-  |-- Operator page that is not a model?
-  |   \-- customScreens.name + widgets.screens[name]
+  |-- Show off a screen, no backend change?
+  |   \-- AdminProvider.screens entry (adding-admin-screens)
+  |
+  |-- Operator page only some admins may open?
+  |   \-- customScreens (adminAccess) + widgets.screens[name]
   |
   |-- Extra URL segments or a workflow form cannot express?
   |   \-- Dedicated Expo route; keep the generic table for search

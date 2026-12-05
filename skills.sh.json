@@ -56,6 +56,7 @@
         "mongoose-schema-safety",
         "mongo-index-review",
         "building-admin-interfaces",
+        "adding-admin-screens",
         "backend-test-env",
         "ai-prompt-governance"
       ],
