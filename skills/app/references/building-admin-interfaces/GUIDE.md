@@ -35,8 +35,8 @@ and [Build admin screens](../../docs/how-to/build-admin-screens.md).
    on `AdminModelForm`. Add extra Expo files only for extra URL segments. Done when
    no per-model copy of the table exists.
 5. UI: `@terreno/ui` + `AdminScreenPage` on every page but Home (title = sidebar label,
-   back arrow to Home or the parent list); `color="transparent"`, `padding={0}`
-   inside the shell. String-`_id` models with `adminBroadcast` use windowed
+   back arrow to Home or the parent list); it defaults to the admin canvas
+   (`color="transparent"`, `maxWidth="100%"`, `padding={0}`). String-`_id` models with `adminBroadcast` use windowed
    syncdb; framework RPC uses host-bound `adminRequest`; ObjectId compatibility
    CRUD keeps `useAdminApi` in Terreno 57. Done when there is no app-owned
    `fetch`/`axios` or new admin `injectEndpoints`.

@@ -60,7 +60,7 @@ import React from "react";
 
 export const ExampleOpsScreen: React.FC<AdminScreenWidgetProps> = ({routeBase}) => {
   return (
-    <AdminScreenPage backHref={routeBase} color="transparent" padding={0} title="Ops">
+    <AdminScreenPage backHref={routeBase} title="Ops">
       <Box padding={4}>
         <Text>Operator content</Text>
       </Box>

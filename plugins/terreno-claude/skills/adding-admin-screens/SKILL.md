@@ -42,14 +42,7 @@ import {Box, Card, Text} from "@terreno/ui";
 import type React from "react";
 
 export const SchedulingPreviewScreen: React.FC<AdminScreenWidgetProps> = ({routeBase}) => (
-  <AdminScreenPage
-    backHref={routeBase}
-    color="transparent"
-    maxWidth="100%"
-    padding={0}
-    scroll
-    title="Scheduling preview"
-  >
+  <AdminScreenPage backHref={routeBase} scroll title="Scheduling preview">
     <Box gap={4} testID="scheduling-preview-screen">
       <Card padding={4}>
         <Text>...</Text>
@@ -109,7 +102,8 @@ cluttered. Done when the link sits in the section a teammate would look in first
 - `title` equals the sidebar `displayName`.
 - The back arrow goes to Home for a top-level screen (`backHref={routeBase}`) and to the parent
   list for a detail screen (`` backHref={`${routeBase}/comms`} ``).
-- `color="transparent"` and `padding={0}`, with content in `Card`s.
+- `AdminScreenPage` already sits on the admin canvas (`color="transparent"`, `maxWidth="100%"`,
+  `padding={0}` are its defaults). Put content in `Card`s.
 - No tabs, second sidebar, or Home links inside the screen. The shell owns navigation.
 - Root testID `{screen}-screen`, and testIDs on every button and input.
 

@@ -36,8 +36,8 @@ relocates those two into Platform, and Jobs (a custom screen) too.
 ## Chrome
 
 - Default sidebar: `sidebarVariant="colorful"` (teal rail). Optional `"clinical"`.
-- Main column: theme canvas. Nested `Page` / `AdminScreenPage`:
-  `color="transparent"`, `padding={0}` unless the screen supplies its own pad.
+- Main column: theme canvas. `AdminScreenPage` defaults to `color="transparent"`,
+  `maxWidth="100%"`, `padding={0}`; a nested plain `Page` must pass them itself.
 - Breadcrumbs and `headerActions` enable the white top bar. Home typically uses
   `breadcrumbs={[{label: "Admin"}]}`.
 - Below the 1024pt desktop floor: hamburger + drawer. Do not hide the shell on mobile.
