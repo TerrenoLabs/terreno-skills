@@ -38,11 +38,13 @@ Do not open or update a PR for frontend work until this workflow is complete.
 1. **Launch the correct app** for the package that changed (see package-specific sections below).
 2. **Log in** when the app requires authentication — use the seeded test accounts documented below.
 3. **Attempt to use the changed feature** — navigate to the affected screen and exercise the primary user flow end to end, not just confirm the app or page loads.
-4. **Save evidence** under `/opt/cursor/artifacts/`:
+4. **Run the `ui-smell-check` skill** on the changed files and the screen you just
+   exercised. Fix each smell or record in one sentence why it is motivated.
+5. **Save evidence** under `/opt/cursor/artifacts/`:
    - Screenshots for static visual states → e.g. `/opt/cursor/artifacts/screenshots/<feature>-<state>.png`
    - Screen recordings for interaction flows → e.g. `/opt/cursor/artifacts/<feature>-demo.mp4`
    - Use `RecordScreen` in Cursor Cloud for video walkthroughs.
-5. **Post evidence to the PR** before finishing:
+6. **Post evidence to the PR** before finishing:
    - Match [`.github/PULL_REQUEST_TEMPLATE.md`](../../../../.github/PULL_REQUEST_TEMPLATE.md):
      add one concise `Verification` table row for the exercised flow.
    - Reference artifacts with HTML tags and absolute paths, e.g. `<img alt="Todos list after filter" src="/opt/cursor/artifacts/screenshots/todos-filter.png" />` or `<video src="/opt/cursor/artifacts/todos-create.mp4" controls></video>`.

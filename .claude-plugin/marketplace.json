@@ -70,6 +70,7 @@
         "./skills/terreno-backend-api",
         "./skills/terreno-ui",
         "./skills/audit-color-schemes",
+        "./skills/ui-smell-check",
         "./skills/terreno-data-fetching",
         "./skills/generate-sdk",
         "./skills/debug-syncdb-with-mcp",
