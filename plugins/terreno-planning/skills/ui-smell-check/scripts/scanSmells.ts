@@ -250,7 +250,7 @@ const scanNestedCards = (file: string, lines: string[]): SmellFinding[] => {
   const text = lines.join("\n");
   const lineOf = (offset: number): number => text.slice(0, offset).split("\n").length;
   let depth = 0;
-  for (const token of text.matchAll(/<(\/?)([A-Z]\w*Card)\b/g)) {
+  for (const token of text.matchAll(/<(\/?)((?:[A-Z]\w*)?Card)\b/g)) {
     const [, closing, name] = token;
     const offset = token.index ?? 0;
     if (closing) {

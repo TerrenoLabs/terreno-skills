@@ -148,8 +148,8 @@ placeholders, accessibility labels.
    table of candidates (eyebrow patterns, leaking words, loops and pulses, gradients,
    blur, glow, violet and cream hexes, nested cards, emoji in copy, marketing verbs,
    greeting filler, editorial fonts). Add `--json out.json` to keep it. Tests, e2e,
-   generated SDKs, and `dist` are skipped. The scan cannot read meaning, so smells 2, 3,
-   and 7 also need step 2.
+   generated SDKs, and `dist` are skipped. The scan cannot read meaning, and it sees card
+   nesting only within one file, so smells 2, 3, 5, and 7 also need step 2.
 2. **Read the copy as the person using it.** Open each changed screen in the running app
    (launch it as `verify-ui-changes` says) or the design artboard. Read every string on
    it and ask, for each element: *does this tell them where they are, what state it is
