@@ -50,6 +50,7 @@
         "terreno-backend-api",
         "terreno-ui",
         "audit-color-schemes",
+        "ui-smell-check",
         "terreno-data-fetching",
         "generate-sdk",
         "debug-syncdb-with-mcp",

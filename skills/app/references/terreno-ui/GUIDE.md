@@ -137,6 +137,10 @@ import {Modal, Text} from "@terreno/ui";
 - Use Luxon for dates in display logic; `DateTimeField` handles input.
 - Always support React Native Web.
 - After component changes, verify in the demo app (`verify-ui-changes` skill).
+- After designing or building a screen or component, run the `ui-smell-check` skill on it:
+  no eyebrows, stack or roadmap copy, always-on badges, pulses, gradients, nested cards,
+  emoji labels, or marketing verbs. When you write a UI rule or component default, check it
+  against the same smells.
 
 ## Component map
 

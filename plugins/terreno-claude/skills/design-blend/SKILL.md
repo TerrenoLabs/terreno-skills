@@ -208,6 +208,8 @@ that changes a human decision goes back to the human.
 - [ ] Any new component has proven-gap evidence and an API contract.
 - [ ] The human approved the IP and task list before implementation.
 - [ ] Every implemented task has a Plan vs Actual record.
+- [ ] Every mapped screen passed the `ui-smell-check` skill (design check before the
+      plan, build check after implementation), with each kept candidate explained.
 - [ ] Frontend work: `verify-ui-changes` completed (app launched, logged in when required,
       feature exercised) and screenshots or video attached to the PR with
       `attach-pr-media`.

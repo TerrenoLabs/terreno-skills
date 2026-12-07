@@ -57,7 +57,10 @@ design as it stands. For design work, Grow:
    it well (motion, density at real data volume, a theme), spike the change in a scratch
    worktree, launch it, and screenshot each variant into `docs/specs/<slug>/design/`. A
    spike is never committed or pushed; delete the worktree when the screenshots are saved.
-4. **Maps the result into the plan.** Every artboard the human picks or keeps becomes a
+4. **Checks the drafts for UI smells.** Run the `ui-smell-check` skill's design check on
+   every `Draft` and option artboard before showing it, and redraw what fails. A design
+   brief Grow writes passes the skill's rule check too.
+5. **Maps the result into the plan.** Every artboard the human picks or keeps becomes a
    `## Design` row and a `Design:` line on the task that builds it, like any other canvas.
 
 Design work is triaged like any other question: a screen whose look is the point of the
