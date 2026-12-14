@@ -9,7 +9,8 @@
         "app",
         "ship",
         "design",
-        "dx"
+        "dx",
+        "delivery"
       ],
       "title": "Bundles"
     },
@@ -100,6 +101,20 @@
         "terreno-bootstrap-eval"
       ],
       "title": "Terreno DX"
+    },
+    {
+      "description": "Choose test layers, isolate fixtures, speed up builds and browser checks, audit test selection, tune CI and verify releases.",
+      "skills": [
+        "test-boundaries",
+        "test-environments",
+        "incremental-builds",
+        "agent-verification",
+        "affected-tests",
+        "ci-performance",
+        "verified-delivery",
+        "mobile-release-routing"
+      ],
+      "title": "Delivery"
     }
   ],
   "notGrouped": "bottom"

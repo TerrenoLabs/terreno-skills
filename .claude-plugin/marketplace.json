@@ -5,7 +5,7 @@
     "email": "terreno@flourish.health"
   },
   "description": "Public marketplace for Terreno: agentic SDLC planning and execution plugins.",
-  "version": "2.14.0",
+  "version": "2.15.0",
   "plugins": [
     {
       "name": "terreno",
@@ -16,14 +16,15 @@
       "name": "bundles",
       "source": "./",
       "strict": false,
-      "description": "One skill per bundle: lifecycle, scan, app, ship, design, dx. Each carries its member skills as references.",
+      "description": "One skill per bundle: lifecycle, scan, app, ship, design, dx, delivery. Each carries its member skills as references.",
       "skills": [
         "./skills/lifecycle",
         "./skills/scan",
         "./skills/app",
         "./skills/ship",
         "./skills/design",
-        "./skills/dx"
+        "./skills/dx",
+        "./skills/delivery"
       ]
     },
     {
@@ -124,6 +125,22 @@
         "./skills/bootstrap-mcp-server",
         "./skills/set-up-social-login",
         "./skills/terreno-bootstrap-eval"
+      ]
+    },
+    {
+      "name": "terreno-delivery",
+      "source": "./",
+      "strict": false,
+      "description": "Subset of the terreno plugin. Choose test layers, isolate fixtures, speed up builds and browser checks, audit test selection, tune CI and verify releases.",
+      "skills": [
+        "./skills/test-boundaries",
+        "./skills/test-environments",
+        "./skills/incremental-builds",
+        "./skills/agent-verification",
+        "./skills/affected-tests",
+        "./skills/ci-performance",
+        "./skills/verified-delivery",
+        "./skills/mobile-release-routing"
       ]
     }
   ]
