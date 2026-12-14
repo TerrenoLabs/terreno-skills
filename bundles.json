@@ -100,6 +100,22 @@
         "set-up-social-login",
         "terreno-bootstrap-eval"
       ]
+    },
+    {
+      "name": "delivery",
+      "title": "Delivery",
+      "summary": "Choose test layers, isolate fixtures, speed up builds and browser checks, audit test selection, tune CI and verify releases.",
+      "description": "Use when improving engineering workflows across repositories. Covers test design and isolation, incremental builds, agent browser verification, affected-test selection, CI performance reviews, gated deployments, automated repair and mobile release routing.",
+      "skills": [
+        "test-boundaries",
+        "test-environments",
+        "incremental-builds",
+        "agent-verification",
+        "affected-tests",
+        "ci-performance",
+        "verified-delivery",
+        "mobile-release-routing"
+      ]
     }
   ]
 }

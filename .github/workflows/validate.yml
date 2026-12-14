@@ -12,3 +12,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 .github/scripts/validate.py
       - run: python3 .github/scripts/bundles.py --check
+      - run: python3 .github/scripts/test_delivery.py
