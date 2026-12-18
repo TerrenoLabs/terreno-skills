@@ -51,6 +51,9 @@ never a fork, which inherits the planner's context). Pass the packet and this br
 >    radius, or an `untestable` claim a test could disprove.
 > 5. **Executability.** A task a fresh engineer could not start without guessing:
 >    missing seams, wrong order, hidden dependencies, claims about the code that are false.
+>    A task that builds something Terreno already ships (a component, route helper, auth,
+>    data-layer or admin feature) with no stated reason, when the repo or the skills it
+>    cites show the existing feature.
 > 6. **Risk.** PHI or security exposure, data migration, irreversible operations,
 >    rollout and compatibility gaps the plan does not address.
 > 7. **Decomposition.** Two tasks that write the same file with no dependency between
