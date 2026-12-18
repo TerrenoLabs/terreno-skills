@@ -62,6 +62,13 @@ Read before acting:
 4. **Research before asking.** Answer every discoverable fact yourself, with explore
    subagents in parallel. Never ask the human something the repo, docs, or git history can
    answer.
+   Check what Terreno already provides before planning any new code: the framework's
+   existing packages and components (API model routers, auth, UI components, theming,
+   admin screens, the RTK data layer, realtime, MCP, test helpers) and the matching
+   Terreno skills. Where the request overlaps one, the plan uses or extends it, and
+   building something new needs a stated reason. Record each reuse on the task that
+   consumes it (a Notes line such as `Reuses: <package/component>`), and each gap that
+   forces new code as a Decision or Assumption.
 5. **Triage** every open question per [`grilling`](references/grilling.md#triage-every-open-question):
    fact, implementation detail, deferrable decision, fundamental decision, or expansion.
    Decide whether the request is [design work](references/designing.md#design-work): it
