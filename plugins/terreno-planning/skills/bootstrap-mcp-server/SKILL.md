@@ -32,6 +32,9 @@ Ask only for what is missing:
    `http://localhost:4000` until the user has one.
 3. Which clients must connect: static-key clients (Perplexity, Cursor, Claude Code) need
    **service tokens**; Claude.ai / ChatGPT connectors need **MCP OAuth**. Default: both.
+   A Terreno MCP gateway can use either: OAuth lets its admins sign in from the gateway console
+   and the gateway renews the token itself. For that, ask for the gateway's public host and set
+   it in `MCP_OAUTH_REDIRECT_HOSTS`.
 
 ## Steps
 
@@ -93,7 +96,13 @@ In the `TerrenoApp` options:
 mcpServiceTokens: {enabled: true, publicMcpUrl: process.env.PUBLIC_API_URL},
 mcpOAuth: process.env.MCP_OAUTH_ENABLED === "true"
   ? {
-      allowedRedirectHosts: ["claude.ai", "chatgpt.com"],
+      // Add a Terreno MCP gateway's host here (MCP_OAUTH_REDIRECT_HOSTS=gateway.example.com) so
+      // its admins can sign in to this server instead of pasting a service token.
+      allowedRedirectHosts: [
+        "claude.ai",
+        "chatgpt.com",
+        ...(process.env.MCP_OAUTH_REDIRECT_HOSTS?.split(",").map((host) => host.trim()).filter(Boolean) ?? []),
+      ],
       consentUrl: `${process.env.PUBLIC_API_URL}/console/oauth/consent`,
       dynamicClientRegistration: true,
       enabled: true,
@@ -236,6 +245,10 @@ equal to the tunnel hostname, rate limiting on with `trustProxy` set for the pro
 - A quick tunnel (`trycloudflare.com`) hostname changes on every run. OAuth discovery and
   registered clients break; use a named tunnel.
 - `dynamicClientRegistration` with an empty `allowedRedirectHosts` throws at startup on purpose.
+- A Terreno MCP gateway's **Sign in to the server** fails with "is not an allowed redirect host"
+  until its host is in `MCP_OAUTH_REDIRECT_HOSTS` (the gateway's callback is
+  `https://<gateway host>/mcp-gateway/oauthCallback`). Each listed host can receive sign-ins
+  any of this server's users approve, so list only gateways you run.
 - Non-admin users can open `/console/oauth/consent` to approve a connection; the rest of the
   console shows them the forbidden page. That is expected.
 - Run one binary per Mongo database.
