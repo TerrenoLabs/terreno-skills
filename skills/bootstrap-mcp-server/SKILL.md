@@ -106,6 +106,9 @@ mcpOAuth: process.env.MCP_OAUTH_ENABLED === "true"
       consentUrl: `${process.env.PUBLIC_API_URL}/console/oauth/consent`,
       dynamicClientRegistration: true,
       enabled: true,
+      // One consent checkbox per tool, so whoever connects (a person, or an MCP gateway's admin)
+      // picks exactly which tools it gets. Needs a Terreno release with "perTool"; older ones use "readWrite".
+      grants: "perTool",
       issuer: process.env.PUBLIC_API_URL!,
     }
   : undefined,
